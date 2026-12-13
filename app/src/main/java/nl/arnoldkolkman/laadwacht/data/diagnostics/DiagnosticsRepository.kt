@@ -21,6 +21,7 @@ data class DiagEntry(val at: Instant, val text: String)
 
 data class Diagnostics(
     val lastApiCall: DiagEntry? = null,
+    val lastSecondaryApiCall: DiagEntry? = null,
     val lastGeofenceEvent: DiagEntry? = null,
     val lastRegistration: DiagEntry? = null,
     val lastNotification: DiagEntry? = null,
@@ -34,6 +35,7 @@ class DiagnosticsRepository @Inject constructor(@ApplicationContext context: Con
 
     private fun keys(name: String) = longPreferencesKey("${name}_at") to stringPreferencesKey("${name}_text")
     private val api = keys("api")
+    private val secondary = keys("api_secondary")
     private val geofence = keys("geofence")
     private val registration = keys("registration")
     private val notification = keys("notification")
@@ -44,6 +46,7 @@ class DiagnosticsRepository @Inject constructor(@ApplicationContext context: Con
             p[k.first]?.let { DiagEntry(Instant.ofEpochMilli(it), p[k.second].orEmpty()) }
         Diagnostics(
             lastApiCall = entry(api),
+            lastSecondaryApiCall = entry(secondary),
             lastGeofenceEvent = entry(geofence),
             lastRegistration = entry(registration),
             lastNotification = entry(notification),
@@ -59,6 +62,7 @@ class DiagnosticsRepository @Inject constructor(@ApplicationContext context: Con
     }
 
     suspend fun apiCall(text: String) = put(api, text)
+    suspend fun secondaryApiCall(text: String) = put(secondary, text)
     suspend fun geofenceEvent(text: String) = put(geofence, text)
     suspend fun notification(text: String) = put(notification, text)
     suspend fun registration(text: String, registered: Int) {

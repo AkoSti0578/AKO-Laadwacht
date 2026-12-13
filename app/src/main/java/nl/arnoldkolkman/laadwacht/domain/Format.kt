@@ -14,6 +14,8 @@ object Format {
 
     fun availability(summary: AvailabilitySummary): String = when {
         summary.total <= 0 -> "status onbekend"
+        !summary.availabilityKnown && summary.available == 0 -> "${summary.total} punten · status onbekend"
+        !summary.availabilityKnown -> "≥ ${summary.available} van ${summary.total} vrij"
         summary.status == AvailabilityStatus.UNKNOWN -> "${summary.available} van ${summary.total} vrij (verouderd)"
         else -> "${summary.available} van ${summary.total} vrij"
     }

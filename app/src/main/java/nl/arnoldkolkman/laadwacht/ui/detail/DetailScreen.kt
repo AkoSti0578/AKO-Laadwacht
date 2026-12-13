@@ -160,8 +160,14 @@ fun DetailScreen(
                 }
             }
             Text(
-                "DOT-NL geeft de status per groep connectoren (vrij/totaal), niet per laadpaal. " +
-                    "Bezet, gereserveerd en storing zijn daardoor niet te onderscheiden.",
+                if (loc.sourceId == "google") {
+                    "Bron: Google Places (staat niet in DOT-NL). " +
+                        if (all.availabilityKnown) "Beschikbaarheid per connectortype zoals de exploitant die aan Google levert."
+                        else "Deze exploitant levert geen live beschikbaarheid aan Google; alleen het aantal punten is bekend."
+                } else {
+                    "DOT-NL geeft de status per groep connectoren (vrij/totaal), niet per laadpaal. " +
+                        "Bezet, gereserveerd en storing zijn daardoor niet te onderscheiden."
+                },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -178,7 +184,7 @@ fun DetailScreen(
 @Composable
 private fun GroupRow(g: ConnectorGroup) {
     val status = when {
-        g.total <= 0 -> AvailabilityStatus.UNKNOWN
+        g.total <= 0 || !g.availabilityKnown -> AvailabilityStatus.UNKNOWN
         g.available > 0 -> AvailabilityStatus.AVAILABLE
         else -> AvailabilityStatus.OCCUPIED
     }
@@ -196,6 +202,6 @@ private fun GroupRow(g: ConnectorGroup) {
                 style = MaterialTheme.typography.bodySmall,
             )
         }
-        Text("${g.available} / ${g.total} vrij", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
+        Text(if (g.availabilityKnown) "${g.available} / ${g.total} vrij" else "? / ${g.total}", style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.SemiBold)
     }
 }

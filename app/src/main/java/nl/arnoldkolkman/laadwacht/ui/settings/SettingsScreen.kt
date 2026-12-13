@@ -112,6 +112,19 @@ fun SettingsScreen(
                     Text(type.label)
                 }
             }
+            if (DataSourceType.fromId(s.dataSourceId).usesGoogle) {
+                var gkey by remember(s.googleApiKey) { mutableStateOf(s.googleApiKey) }
+                OutlinedTextField(
+                    gkey, { gkey = it }, label = { Text("Google API-key (Places API (New))") }, singleLine = true,
+                    visualTransformation = PasswordVisualTransformation(), modifier = Modifier.fillMaxWidth(),
+                )
+                Button(onClick = { vm.setGoogleApiKey(gkey) }, Modifier.padding(top = 8.dp)) { Text("Opslaan") }
+                Text(
+                    if (s.googleApiKey.isBlank()) "Zonder key gebruikt de app alleen DOT-NL."
+                    else "Key ingesteld. Google-calls kosten geld boven het gratis tegoed; stel een quotum in (zie README).",
+                    style = MaterialTheme.typography.bodySmall,
+                )
+            }
             if (s.dataSourceId == DataSourceType.PROXY.id) {
                 var url by remember(s.proxyUrl) { mutableStateOf(s.proxyUrl) }
                 var key by remember(s.apiKey) { mutableStateOf(s.apiKey) }

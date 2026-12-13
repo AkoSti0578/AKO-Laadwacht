@@ -29,5 +29,6 @@ class SettingsViewModel @Inject constructor(private val repo: SettingsRepository
     fun setRecheckMinutes(m: Int) = launch { setRecheckMinutes(m) }
     fun setDefaultRadius(m: Int) = launch { setDefaultRadius(m) }
     fun setDataSource(id: String) = launch { setDataSource(id) }
+    fun setGoogleApiKey(key: String) = launch { setGoogleApiKey(key) }
     fun setProxy(url: String, key: String) = launch { setProxy(url, key) }
 }

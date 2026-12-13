@@ -36,6 +36,7 @@ data class AppSettings(
     val dataSourceId: String = "dotnl",
     val proxyUrl: String = "",
     val apiKey: String = "",
+    val googleApiKey: String = "",
     val onboardingDone: Boolean = false,
 ) {
     val notificationRules: NotificationRules
@@ -68,6 +69,7 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
         val dataSource = stringPreferencesKey("data_source")
         val proxyUrl = stringPreferencesKey("proxy_url")
         val apiKey = stringPreferencesKey("api_key")
+        val googleApiKey = stringPreferencesKey("google_api_key")
         val onboardingDone = booleanPreferencesKey("onboarding_done")
     }
 
@@ -92,6 +94,7 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
             dataSourceId = p[K.dataSource] ?: d.dataSourceId,
             proxyUrl = p[K.proxyUrl] ?: d.proxyUrl,
             apiKey = p[K.apiKey] ?: d.apiKey,
+            googleApiKey = p[K.googleApiKey] ?: d.googleApiKey,
             onboardingDone = p[K.onboardingDone] ?: d.onboardingDone,
         )
     }
@@ -117,5 +120,6 @@ class SettingsRepository @Inject constructor(@ApplicationContext context: Contex
         it[K.proxyUrl] = url.trim()
         it[K.apiKey] = apiKey.trim()
     }
+    suspend fun setGoogleApiKey(key: String) = store.edit { it[K.googleApiKey] = key.trim() }
     suspend fun setOnboardingDone(v: Boolean) = store.edit { it[K.onboardingDone] = v }
 }

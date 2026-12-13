@@ -47,6 +47,8 @@ data class ConnectorGroup(
     val powerMaxKw: Double,
     val available: Int,
     val total: Int,
+    /** false als de bron wel het aantal punten kent maar niet hoeveel er vrij zijn (Google zonder live data). */
+    val availabilityKnown: Boolean = true,
 )
 
 data class ChargingLocation(
@@ -69,6 +71,8 @@ data class AvailabilitySummary(
     val status: AvailabilityStatus,
     val maxPowerKw: Double,
     val connectorTypes: Set<ConnectorType>,
+    /** false als van minstens één groep de beschikbaarheid onbekend is. */
+    val availabilityKnown: Boolean = true,
 )
 
 data class LatLon(val latitude: Double, val longitude: Double)

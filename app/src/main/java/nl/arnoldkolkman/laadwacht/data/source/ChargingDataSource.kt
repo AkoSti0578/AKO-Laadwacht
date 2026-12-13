@@ -24,7 +24,11 @@ interface ChargingDataSource {
 
 enum class DataSourceType(val id: String, val label: String) {
     DOT_NL("dotnl", "DOT-NL (NDW): gratis, geen key"),
+    DOT_NL_GOOGLE("dotnl+google", "DOT-NL + Google Places als aanvulling (key nodig)"),
+    GOOGLE("google", "Alleen Google Places (key nodig, max. 20 per gebied)"),
     PROXY("proxy", "Eigen proxy (DOT-NL GeoJSON-formaat)");
+
+    val usesGoogle get() = this == DOT_NL_GOOGLE || this == GOOGLE
 
     companion object {
         fun fromId(id: String?) = entries.firstOrNull { it.id == id } ?: DOT_NL

@@ -1,0 +1,42 @@
+{
+  "_comment": "Opgebouwd volgens de documentatie van Places API (New) searchNearby (evChargeOptions); geen echte response. Bedoeld voor unit tests.",
+  "places": [
+    {
+      "id": "ChIJtestFasna60kW",
+      "displayName": { "text": "Snellader Laan van Fasna", "languageCode": "nl" },
+      "formattedAddress": "Laan van Fasna 1, 8171 Vaassen, Nederland",
+      "shortFormattedAddress": "Laan van Fasna 1, Vaassen",
+      "location": { "latitude": 52.2871, "longitude": 5.9668 },
+      "evChargeOptions": {
+        "connectorCount": 2,
+        "connectorAggregation": [
+          {
+            "type": "EV_CONNECTOR_TYPE_CCS_COMBO_2",
+            "maxChargeRateKw": 60,
+            "count": 2,
+            "availableCount": 1,
+            "outOfServiceCount": 0,
+            "availabilityLastUpdateTime": "2026-12-13T17:30:00Z"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ChIJtestNoLiveData",
+      "displayName": { "text": "Laadpaal zonder live data" },
+      "formattedAddress": "Dorpsstraat 1, 8171 Vaassen, Nederland",
+      "location": { "latitude": 52.2860, "longitude": 5.9650 },
+      "evChargeOptions": {
+        "connectorCount": 2,
+        "connectorAggregation": [
+          { "type": "EV_CONNECTOR_TYPE_TYPE_2", "maxChargeRateKw": 11, "count": 2 }
+        ]
+      }
+    },
+    {
+      "id": "ChIJtestNoEvOptions",
+      "displayName": { "text": "Station zonder connectorinfo" },
+      "location": { "latitude": 52.2800, "longitude": 5.9600 }
+    }
+  ]
+}

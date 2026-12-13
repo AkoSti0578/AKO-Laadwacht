@@ -95,6 +95,7 @@ fun StatusScreen(onBack: () -> Unit, onOpenPermissions: () -> Unit, vm: StatusVi
             Block("Databron") {
                 Text(state.dataSource)
                 Entry("Laatste API-call", d.lastApiCall)
+                if (d.lastSecondaryApiCall != null) Entry("Laatste Google-call", d.lastSecondaryApiCall)
                 OutlinedButton(onClick = vm::testApi) { Text("Test API-call") }
             }
 
