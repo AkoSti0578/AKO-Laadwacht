@@ -1,15 +1,29 @@
 package nl.arnoldkolkman.laadwacht
 
 import android.app.Application
+import androidx.hilt.work.HiltWorkerFactory
 import dagger.hilt.android.HiltAndroidApp
+import nl.arnoldkolkman.laadwacht.geofence.RegisterGeofencesWorker
+import nl.arnoldkolkman.laadwacht.notify.Notifier
 import org.osmdroid.config.Configuration
 import java.io.File
+import javax.inject.Inject
+import androidx.work.Configuration as WorkConfiguration
 
 @HiltAndroidApp
-class LaadwachtApp : Application() {
+class LaadwachtApp : Application(), WorkConfiguration.Provider {
+
+    @Inject lateinit var workerFactory: HiltWorkerFactory
+    @Inject lateinit var notifier: Notifier
+
+    override val workManagerConfiguration: WorkConfiguration
+        get() = WorkConfiguration.Builder().setWorkerFactory(workerFactory).build()
+
     override fun onCreate() {
         super.onCreate()
         configureOsmdroid()
+        notifier.ensureChannels()
+        RegisterGeofencesWorker.schedulePeriodic(this)
     }
 
     private fun configureOsmdroid() {

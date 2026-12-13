@@ -15,6 +15,15 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.StarBorder
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import kotlinx.coroutines.launch
+import nl.arnoldkolkman.laadwacht.ui.favorites.FavoriteDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CircularProgressIndicator
@@ -40,7 +49,6 @@ import nl.arnoldkolkman.laadwacht.domain.AvailabilityAggregator
 import nl.arnoldkolkman.laadwacht.domain.Format
 import nl.arnoldkolkman.laadwacht.domain.Geo
 import nl.arnoldkolkman.laadwacht.model.AvailabilityStatus
-import nl.arnoldkolkman.laadwacht.model.ChargingLocation
 import nl.arnoldkolkman.laadwacht.model.ConnectorGroup
 import nl.arnoldkolkman.laadwacht.notify.NavigationIntents
 import nl.arnoldkolkman.laadwacht.ui.common.AvailabilityChip
@@ -50,10 +58,12 @@ import nl.arnoldkolkman.laadwacht.ui.common.StatusDot
 @Composable
 fun DetailScreen(
     onBack: () -> Unit,
-    favoriteSlot: @Composable (ChargingLocation) -> Unit = {},
     vm: DetailViewModel = hiltViewModel(),
 ) {
     val state by vm.state.collectAsStateWithLifecycle()
+    val favorite by vm.favorite.collectAsStateWithLifecycle()
+    var dialog by remember { mutableStateOf<Int?>(null) } // straal waarmee de dialoog opent
+    val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val loc = state.location
     Scaffold(
@@ -113,7 +123,31 @@ fun DetailScreen(
                     Spacer(Modifier.width(6.dp))
                     Text("Navigeer")
                 }
-                favoriteSlot(loc)
+                val fav = favorite
+                if (fav == null) {
+                    OutlinedButton(onClick = { scope.launch { dialog = vm.defaultRadius() } }) {
+                        Icon(Icons.Default.StarBorder, null)
+                        Spacer(Modifier.width(6.dp))
+                        Text("Favoriet")
+                    }
+                } else {
+                    OutlinedButton(onClick = { dialog = fav.radiusMeters }) {
+                        Icon(Icons.Default.Star, null)
+                        Spacer(Modifier.width(6.dp))
+                        Text("Favoriet · ${Format.radius(fav.radiusMeters)}")
+                    }
+                }
+            }
+
+            dialog?.let { radius ->
+                FavoriteDialog(
+                    title = if (favorite == null) "Als favoriet opslaan" else "Favoriet bewerken",
+                    initialName = favorite?.name ?: loc.address,
+                    initialRadius = radius,
+                    onConfirm = { name, r -> vm.saveFavorite(name, r); dialog = null },
+                    onDismiss = { dialog = null },
+                    onRemove = favorite?.let { { vm.removeFavorite(); dialog = null } },
+                )
             }
 
             Text("Laadpunten", style = MaterialTheme.typography.titleMedium)

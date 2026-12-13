@@ -1,0 +1,17 @@
+<!-- App-icoon: stekker met een oog, omringd door radarbogen. Groen accent. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- radarbogen -->
+    <path android:strokeColor="#FF3DDC84" android:strokeWidth="3.5" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M37.15,37.86A22,22 0,0 0,37.15 66.14M70.85,37.86A22,22 0,0 1,70.85 66.14" />
+    <path android:strokeColor="#993DDC84" android:strokeWidth="3.5" android:strokeLineCap="round" android:fillColor="#00000000"
+        android:pathData="M31.02,32.72A30,30 0,0 0,31.02 71.28M76.98,32.72A30,30 0,0 1,76.98 71.28" />
+    <!-- pennen -->
+    <path android:fillColor="#FF3DDC84" android:pathData="M46,28h4v12h-4zM58,28h4v12h-4z" />
+    <!-- stekkerlichaam met kabel -->
+    <path android:fillColor="#FF3DDC84"
+        android:pathData="M42,40H66A2,2 0,0 1,68 42V54C68,61 63,66.5 57,67.6V80H51V67.6C45,66.5 40,61 40,54V42A2,2 0,0 1,42 40Z" />
+    <!-- oog -->
+    <path android:fillColor="#FFFFFFFF" android:pathData="M45,52Q54,43.5 63,52Q54,60.5 45,52Z" />
+    <path android:fillColor="#FF0E3B26" android:pathData="M54,52m-3.4,0a3.4,3.4 0,1 1,6.8 0a3.4,3.4 0,1 1,-6.8 0" />
+</vector>
