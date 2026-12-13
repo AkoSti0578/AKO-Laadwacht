@@ -101,6 +101,8 @@ apksigner verify --print-certs app/build/dist/AKO-Laadwacht-1.0.0.apk
 3. release-APK via `sideloadApk`, als artifact `AKO-Laadwacht-<versie>-release`. Die is signed als de secrets hieronder bestaan, anders unsigned.
 4. bij een tag `v*` (bijv. `v1.1.0`): een **GitHub Release** met de signed APK. De versie komt uit de tag (`-PappVersionName=1.1.0` → versionCode 10100).
 
+> **"App niet geïnstalleerd"?** Dan heb je waarschijnlijk een unsigned APK. Zonder de secrets hieronder maakt CI alleen de debug-APK (`…-debug-installeerbaar`), die wel te installeren is. Pak de zip eerst uit, want de APK zit erin. Had je al een versie met een andere sleutel geïnstalleerd (bijv. lokaal gebouwd)? Verwijder die eerst.
+
 Artifacts download je onderaan de pagina van een workflow-run (zip met de APK).
 
 **Secrets** (Settings › Secrets and variables › Actions › *New repository secret*):

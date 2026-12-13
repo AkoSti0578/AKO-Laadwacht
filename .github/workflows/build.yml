@@ -68,12 +68,21 @@ jobs:
         if: always()
         run: rm -f "$RUNNER_TEMP/laadwacht.jks"
 
+      - name: Signing controleren
+        run: |
+          if [ "$HAS_KEYSTORE" != "true" ]; then
+            echo "::warning title=Release-APK niet gesigneerd::Secrets LAADWACHT_* ontbreken. Er wordt geen release-APK geüpload (unsigned is niet te installeren). Installeer de debug-APK of stel de secrets in (zie README)."
+            exit 0
+          fi
+          "$ANDROID_HOME/build-tools/37.0.0/apksigner" verify --print-certs app/build/dist/*.apk
+
       - uses: actions/upload-artifact@v7
         with:
-          name: AKO-Laadwacht-${{ steps.version.outputs.name }}-debug
+          name: AKO-Laadwacht-${{ steps.version.outputs.name }}-debug-installeerbaar
           path: app/build/outputs/apk/debug/*.apk
 
       - uses: actions/upload-artifact@v7
+        if: env.HAS_KEYSTORE == 'true'
         with:
           name: AKO-Laadwacht-${{ steps.version.outputs.name }}-release
           path: app/build/dist/*.apk
