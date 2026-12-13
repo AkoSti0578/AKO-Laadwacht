@@ -202,6 +202,33 @@ Open de app daarna niet. Controleer na het opstarten met `adb shell dumpsys acti
   `GET {proxy-basis-URL}/api/rest/geojson/dynamic-road-status/charge-point-data/v1/features?bbox=minLon,minLat,maxLon,maxLat`.
   Een API-key (optioneel) gaat mee als header `X-Api-Key`. Zo blijft een eventuele TomTom- of Google-key op de proxy en niet in de APK. De proxy kan TomTom- of Google-data naar dit formaat omzetten.
 
+* **DOT-NL + Google Places (aanvulling)**: DOT-NL als basis. Laders die niet bij NDW staan (zoals de 60 kW-lader aan de Laan van Fasna in Vaassen) komen uit Google Places. Dubbele locaties worden weggefilterd: dezelfde plek (≤ 60 m) met dezelfde connectortypen.
+* **Alleen Google Places**: max. 20 laadstations per gebied, dichtstbijzijnde eerst.
+
+### Google Places instellen
+
+1. Maak in [Google Cloud Console](https://console.cloud.google.com/) een project aan, koppel een betaalaccount en zet **Places API (New)** aan.
+2. Maak bij *APIs & Services › Credentials* een **API-key** aan en beperk hem:
+   * *API restrictions*: alleen **Places API (New)**.
+   * *Application restrictions*: **Android apps**, met package `nl.arnoldkolkman.laadwacht` en de SHA-1 van je release-keystore. De app stuurt `X-Android-Package` en `X-Android-Cert` automatisch mee. De SHA-1 haal je zo op:
+
+     ```bash
+     keytool -list -v -keystore ~/keys/laadwacht.jks -alias laadwacht
+     ```
+
+     Voor de debug-build voeg je ook `nl.arnoldkolkman.laadwacht.debug` toe, met de SHA-1 van `~/.android/debug.keystore`. Let op: CI-debug-builds hebben een andere debug-sleutel.
+3. Zet bij *Places API (New) › Quotas* een daglimiet, bijv. 200 requests per dag, zodat de kosten nooit uit de hand lopen.
+4. Kies in de app Instellingen › Databron › *DOT-NL + Google Places* en plak de key.
+
+**Kosten:** Nearby Search en Place Details met `evChargeOptions` vallen onder het Enterprise-tarief van Google. Elke maand is er een gratis tegoed; kijk op de prijspagina van Google Maps Platform voor de actuele bedragen. De app beperkt het aantal calls:
+
+* Google wordt alleen gevraagd bij een gebied tot ~30×30 km.
+* Een gebied dat al is opgevraagd komt 2 minuten uit de cache.
+* De kaart vraagt pas data op als je even stilstaat (debounce).
+* Een melding bij een Google-favoriet kost één Place Details-call.
+
+**Live status:** Google geeft `availableCount` alleen als de exploitant live data aan Google levert. Zonder die data toont de app "N punten · status onbekend" (grijs).
+
 **In code: een nieuwe bron toevoegen** (bijv. TomTom EV Search / Charging Availability, of Google Places API (New) met `evChargeOptions.connectorAggregation.availableCount`):
 
 1. Implementeer `data/source/ChargingDataSource`:

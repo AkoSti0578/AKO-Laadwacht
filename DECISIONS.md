@@ -47,3 +47,13 @@ Keuzes die ik zelf heb gemaakt waar de opdracht ruimte liet of niet aansloot op 
 
 24. **Max. 1000 features → gebied opsplitsen.** DOT-NL kapt stilzwijgend af op 1000. In een straal van 5 km rond Amsterdam-centrum zijn er echter 4316 locaties, en rond Utrecht 2360. Geeft een call precies 1000 terug, dan splitst `DotNlDataSource` het gebied in vier kwadranten en haalt die apart op, recursief tot max. 3 niveaus en met 120 ms tussen de calls. Dubbele locaties worden samengevoegd op ID.
 25. **Markers op dezelfde plek** (afgerond op 4 decimalen, ~10 m) worden één marker met het opgetelde aantal vrije plekken en een extra ring. Een tik toont alle locaties op die plek. Voorheen lagen ze precies over elkaar heen.
+
+## Google Places als aanvulling
+
+26. **Waarom:** de 60 kW-lader aan de Laan van Fasna (Vaassen) staat niet in DOT-NL, en ook niet in de volledige NDW-OCPI-dump (90.642 locaties, 39 in Vaassen). De exploitant levert niet aan NDW.
+27. **Combinatie in plaats van vervanging.** Google Nearby Search geeft max. 20 resultaten per call. DOT-NL blijft daarom de basis (compleet, gratis) en Google vult aan. Een Google-locatie die binnen 60 m van een DOT-NL-locatie ligt met een subset van diens connectortypen geldt als dubbel. Een DC-lader van Google naast AC-palen van DOT-NL blijft dus staan.
+28. **Nearby Search met `rankPreference: DISTANCE`** en een cirkel die het opgevraagde gebied omvat. De 20 dichtstbijzijnde zijn het nuttigst rond je positie. Text Search met paginering kost meer calls voor weinig winst.
+29. **ID's van Google krijgen het prefix `google:`.** Zo routeert de app `location(id)` (geofence-check, detailscherm) naar de juiste bron. Favorieten blijven werken als je van bron wisselt.
+30. **`availableCount` ontbreekt** als de exploitant geen live data levert. Zo'n groep krijgt `availabilityKnown = false` en telt niet als "bezet". De locatie wordt grijs, en met een mix van bekend en onbekend alleen groen als er bekend vrije plekken zijn.
+31. **Kostenbeheersing:** geen Google-call boven 0,12 graad², 2 minuten cache per gebied en Google-fouten laten DOT-NL ongemoeid. Op de statuspagina staat apart de "Laatste Google-call".
+32. **Key-beveiliging:** de key staat in DataStore (instelling), niet in de APK. De app stuurt `X-Android-Package` en `X-Android-Cert`, zodat de key in Google Cloud tot deze app beperkt kan worden.
