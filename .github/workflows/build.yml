@@ -1,0 +1,87 @@
+name: Build APK
+
+on:
+  push:
+    branches: ["**"]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write   # nodig om bij een tag een GitHub Release met de APK te maken
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      HAS_KEYSTORE: ${{ secrets.LAADWACHT_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - uses: gradle/actions/setup-gradle@v6
+
+      - name: Android SDK-platform 37.2 installeren
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-37.2" "build-tools;37.0.0" > /dev/null
+
+      - name: Versie bepalen
+        id: version
+        run: |
+          if [[ "$GITHUB_REF" == refs/tags/v* ]]; then
+            echo "name=${GITHUB_REF_NAME#v}" >> "$GITHUB_OUTPUT"
+          else
+            echo "name=$(grep -oP 'appVersionName = .*?"\K[0-9.]+' app/build.gradle.kts)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest -PappVersionName=${{ steps.version.outputs.name }}
+
+      - name: Debug-APK bouwen
+        run: ./gradlew assembleDebug -PappVersionName=${{ steps.version.outputs.name }}
+
+      - name: Keystore uit secret zetten
+        if: env.HAS_KEYSTORE == 'true'
+        run: echo "${{ secrets.LAADWACHT_KEYSTORE_BASE64 }}" | base64 -d > "$RUNNER_TEMP/laadwacht.jks"
+
+      - name: Release-APK bouwen (signed als de secrets bestaan)
+        env:
+          LAADWACHT_KEYSTORE: ${{ env.HAS_KEYSTORE == 'true' && format('{0}/laadwacht.jks', runner.temp) || '' }}
+          LAADWACHT_STORE_PASSWORD: ${{ secrets.LAADWACHT_STORE_PASSWORD }}
+          LAADWACHT_KEY_ALIAS: ${{ secrets.LAADWACHT_KEY_ALIAS }}
+          LAADWACHT_KEY_PASSWORD: ${{ secrets.LAADWACHT_KEY_PASSWORD }}
+        run: |
+          [ -n "$LAADWACHT_KEYSTORE" ] || unset LAADWACHT_KEYSTORE
+          ./gradlew sideloadApk -PappVersionName=${{ steps.version.outputs.name }}
+
+      - name: Keystore opruimen
+        if: always()
+        run: rm -f "$RUNNER_TEMP/laadwacht.jks"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: AKO-Laadwacht-${{ steps.version.outputs.name }}-debug
+          path: app/build/outputs/apk/debug/*.apk
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: AKO-Laadwacht-${{ steps.version.outputs.name }}-release
+          path: app/build/dist/*.apk
+
+      - name: GitHub Release bij een tag
+        if: startsWith(github.ref, 'refs/tags/v') && env.HAS_KEYSTORE == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" app/build/dist/*.apk \
+            --title "AKO Laadwacht $GITHUB_REF_NAME" --generate-notes

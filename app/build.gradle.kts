@@ -16,7 +16,7 @@ val localProps = Properties().apply {
 fun secret(name: String): String? = System.getenv(name) ?: localProps.getProperty(name)
 
 // Versie: semver in versionName; versionCode = major*10000 + minor*100 + patch.
-val appVersionName = "1.0.0"
+val appVersionName = (findProperty("appVersionName") as String?) ?: "1.0.0"
 val appVersionCode = appVersionName.split(".").map(String::toInt).let { (ma, mi, pa) -> ma * 10000 + mi * 100 + pa }
 
 android {

@@ -92,6 +92,44 @@ apksigner verify --print-certs app/build/dist/AKO-Laadwacht-1.0.0.apk
 
 `appVersionName` in `app/build.gradle.kts` volgt semver (`1.0.0`). `versionCode` wordt eruit berekend: `major*10000 + minor*100 + patch`, dus `1.0.0` → `10000` en `1.2.3` → `10203`. Hoog bij elke release minstens de patch op, anders weigert Android de update.
 
+## Bouwen in GitHub Actions
+
+`.github/workflows/build.yml` draait bij elke push, pull request of handmatig (Actions › Build APK › *Run workflow*). De workflow doet het volgende:
+
+1. unit tests
+2. debug-APK, als artifact `AKO-Laadwacht-<versie>-debug`
+3. release-APK via `sideloadApk`, als artifact `AKO-Laadwacht-<versie>-release`. Die is signed als de secrets hieronder bestaan, anders unsigned.
+4. bij een tag `v*` (bijv. `v1.1.0`): een **GitHub Release** met de signed APK. De versie komt uit de tag (`-PappVersionName=1.1.0` → versionCode 10100).
+
+Artifacts download je onderaan de pagina van een workflow-run (zip met de APK).
+
+**Secrets** (Settings › Secrets and variables › Actions › *New repository secret*):
+
+| Secret | Inhoud |
+|---|---|
+| `LAADWACHT_KEYSTORE_BASE64` | de keystore als base64 |
+| `LAADWACHT_STORE_PASSWORD` | wachtwoord van de keystore |
+| `LAADWACHT_KEY_ALIAS` | bijv. `laadwacht` |
+| `LAADWACHT_KEY_PASSWORD` | wachtwoord van de sleutel |
+
+De keystore omzetten naar base64 (Linux; op macOS: `base64 -i ~/keys/laadwacht.jks | pbcopy`):
+
+```bash
+base64 -w0 ~/keys/laadwacht.jks
+```
+
+Gebruik **dezelfde** keystore als lokaal, anders kun je CI-builds niet over een lokaal geïnstalleerde versie heen installeren (en andersom).
+
+Een release maken:
+
+```bash
+git tag v1.1.0
+```
+
+```bash
+git push origin v1.1.0
+```
+
 ## Installeren
 
 **Via adb** (USB-foutopsporing aan in Ontwikkelaarsopties):
