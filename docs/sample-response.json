@@ -1,0 +1,1488 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "NL-505-91150598",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.927325,
+          52.313805
+        ]
+      },
+      "properties": {
+        "address": "Hanendorperweg 102",
+        "last_updated": "2026-12-13T01:58:16Z",
+        "cpo_id": "505",
+        "availabilities": [
+          {
+            "available": 4,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 4,
+            "tariff_ids": [
+              "417371019"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "50five",
+        "owner_name": "50five",
+        "suboperator_name": "50five"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-6158e7ee-8086-479f-8cd8-70accbbcbd32",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.972457,
+          52.315052
+        ]
+      },
+      "properties": {
+        "address": "Kuilakkerweg 1",
+        "last_updated": "2026-12-13T13:28:49Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 2,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-10b6334d-2782-404f-9f0f-33ccc2be4694",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.975447,
+          52.295593
+        ]
+      },
+      "properties": {
+        "address": "Vuurdoornstraat 51",
+        "last_updated": "2026-12-13T16:07:51Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-505-91120983",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.929622,
+          52.286587
+        ]
+      },
+      "properties": {
+        "address": "Hattumseweg 14",
+        "last_updated": "2026-12-13T01:54:49Z",
+        "cpo_id": "505",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 1,
+            "tariff_ids": [
+              "417371351"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "50five",
+        "owner_name": "50five",
+        "suboperator_name": "50five"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-04ba4f81-6fbc-4067-b756-b47703c633a5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.976152,
+          52.290546
+        ]
+      },
+      "properties": {
+        "address": "Welgelegenweg 19",
+        "last_updated": "2026-12-13T12:08:23Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 0,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22080.0,
+            "power_type": "AC3",
+            "total": 1,
+            "tariff_ids": [
+              "1038558f-ca5d-45d1-a08f-f73969db1cd9"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-2a34cb2d-f2d3-4563-a984-fe54cec1106f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.97208,
+          52.29298
+        ]
+      },
+      "properties": {
+        "address": "Hortensiastraat 10",
+        "last_updated": "2026-12-13T15:47:20Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 3,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 4,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-9ecb05d86f9ab2227774bb397dd5e98c",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.964789,
+          52.289501
+        ]
+      },
+      "properties": {
+        "address": "Ireneweg 12",
+        "last_updated": "2026-12-13T14:16:06Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-abb3fc4e-fc12-4876-897e-2ba05ad3cffe",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.97014,
+          52.288681
+        ]
+      },
+      "properties": {
+        "address": "Molenstraat 24",
+        "last_updated": "2026-12-13T15:52:07Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 2,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-db54c9aa-a5f6-4eb5-bd1c-8a481f050b71",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.97284,
+          52.289722
+        ]
+      },
+      "properties": {
+        "address": "Smedenstraat 1",
+        "last_updated": "2026-12-13T14:16:49Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 2,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-f4a002c3-7014-4db5-ab6d-a367a6a0b80b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.971534,
+          52.293934
+        ]
+      },
+      "properties": {
+        "address": "Vlierstraat 71",
+        "last_updated": "2026-12-13T15:46:18Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-QWC-9f626c75-13cc-45c4-84e7-c11e9f1a112e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.965487,
+          52.290756
+        ]
+      },
+      "properties": {
+        "address": "Julianalaan 21",
+        "last_updated": "2026-12-13T10:07:53Z",
+        "cpo_id": "QWC",
+        "availabilities": [
+          {
+            "available": 2,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 17250.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "489"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Qwello Benelux BV",
+        "owner_name": "Qwello",
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-DAE-951366",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.948926,
+          52.284481
+        ]
+      },
+      "properties": {
+        "address": "Berkenoord 97",
+        "last_updated": "2026-04-02T08:52:30Z",
+        "cpo_id": "DAE",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11085.0,
+            "power_type": "AC3",
+            "total": 1,
+            "tariff_ids": [
+              "GRP-264537"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "DAEN Mobility",
+        "owner_name": null,
+        "suboperator_name": "DAEN Mobility"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-52755735cb7bb0d61136e0851f7b2978",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.94846,
+          52.28252
+        ]
+      },
+      "properties": {
+        "address": "Berkenoord 15",
+        "last_updated": "2026-12-12T09:55:58Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 2,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-fa1cd70e-be7f-47ba-96a9-d3790fb6e4f3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.94955,
+          52.282509
+        ]
+      },
+      "properties": {
+        "address": "Berkenoord 8",
+        "last_updated": "2026-12-13T10:08:28Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 0,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-ALL-NLLOC004674",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.970368,
+          52.287914
+        ]
+      },
+      "properties": {
+        "address": "Houtzagersstraat 1",
+        "last_updated": "2026-12-13T12:59:32Z",
+        "cpo_id": "ALL",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "01a11228-24d3-7010-957c-17b7052c42f1"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Allego",
+        "owner_name": "Allego",
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-ALL-NLLOC021383",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.956208,
+          52.284595
+        ]
+      },
+      "properties": {
+        "address": "Westerenkweg 17",
+        "last_updated": "2026-12-13T14:51:58Z",
+        "cpo_id": "ALL",
+        "availabilities": [
+          {
+            "available": 2,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "01a11228-24d3-7010-957c-17b7052c42f1"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Allego",
+        "owner_name": "Allego",
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-EFL-689db25ddb59e7bd481b5e87",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.958684,
+          52.28603
+        ]
+      },
+      "properties": {
+        "address": "Koekoeksweg  24",
+        "last_updated": "2026-12-13T10:43:12.356Z",
+        "cpo_id": "EFL",
+        "availabilities": [
+          {
+            "available": 0,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22080.0,
+            "power_type": "AC3",
+            "total": 4,
+            "tariff_ids": [
+              "t-680211f7a30c6b08d507929e-1"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "E-Flux by Road",
+        "owner_name": null,
+        "suboperator_name": "E-Flux by Road"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-61927b9757a803e3f85e8a2f470face7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.97285,
+          52.2859
+        ]
+      },
+      "properties": {
+        "address": "De Pirk",
+        "last_updated": "2026-12-12T14:45:10Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-73afaa60-58c1-41fc-92da-a11688c32a37",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.96824,
+          52.283428
+        ]
+      },
+      "properties": {
+        "address": "Manegeweg 11",
+        "last_updated": "2026-12-13T16:32:34Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 0,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-7b8e8826bd589dba28ad5926edc2a11e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.959038,
+          52.286743
+        ]
+      },
+      "properties": {
+        "address": "Industrieweg 15",
+        "last_updated": "2026-12-13T16:08:06Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 2,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-8257e407-adfd-40fb-a27d-209e2f2ff28b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.975299,
+          52.286541
+        ]
+      },
+      "properties": {
+        "address": "Hommelbrinkstede 53",
+        "last_updated": "2026-12-11T23:21:57Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22080.0,
+            "power_type": "AC3",
+            "total": 1,
+            "tariff_ids": [
+              "7C1E5261134B1FE0A9B9ACDECBDC682E"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-b32a8ebe-2349-44bc-8fa0-3c1c8a9a13c3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.97272,
+          52.285839
+        ]
+      },
+      "properties": {
+        "address": "De Pirk 66",
+        "last_updated": "2026-12-13T13:27:16Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-c41ef389-767c-45f2-823e-10e10dfc3ebc",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.9704,
+          52.287659
+        ]
+      },
+      "properties": {
+        "address": "Houtzagersstraat 11",
+        "last_updated": "2026-12-13T14:47:30Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 2,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-ebf2da23ba361edbe60769df7709819b",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.972191,
+          52.283096
+        ]
+      },
+      "properties": {
+        "address": "Gieterij 27",
+        "last_updated": "2026-12-13T16:21:47Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 0,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-f5a348b6-f04d-4280-8f2c-2f05e147b38f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.96207,
+          52.283958
+        ]
+      },
+      "properties": {
+        "address": "Jan Hamerstraat 19",
+        "last_updated": "2026-12-13T16:03:46Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 0,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-effb9de5-a066-40bc-8f8a-77208339d4a5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.95414,
+          52.28138
+        ]
+      },
+      "properties": {
+        "address": "Woestijnweg 87",
+        "last_updated": "2026-12-13T15:26:46Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 3,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 4,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-505-91066636",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.96904,
+          52.279579
+        ]
+      },
+      "properties": {
+        "address": "Oude Apeldoornseweg 81",
+        "last_updated": "2026-12-13T01:42:13Z",
+        "cpo_id": "505",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 4600.0,
+            "power_type": "AC1",
+            "total": 1,
+            "tariff_ids": [
+              "417370827"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "50five",
+        "owner_name": "50five",
+        "suboperator_name": "50five"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-ALL-NLLOC008249",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.956778,
+          52.281521
+        ]
+      },
+      "properties": {
+        "address": "Woestijnweg 102",
+        "last_updated": "2026-12-13T14:58:46Z",
+        "cpo_id": "ALL",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "01a11228-24d3-7010-957c-17b7052c42f1"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Allego",
+        "owner_name": "Allego",
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-ALL-NLLOC012265",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.961767,
+          52.279327
+        ]
+      },
+      "properties": {
+        "address": "Kievitstraat 50",
+        "last_updated": "2026-12-13T16:29:50Z",
+        "cpo_id": "ALL",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "01a11228-24d3-7010-957c-17b7052c42f1"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Allego",
+        "owner_name": "Allego",
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-908db740-4bee-4c37-ad27-d7162ec2fca7",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.95921,
+          52.281269
+        ]
+      },
+      "properties": {
+        "address": "Spechtstraat 48",
+        "last_updated": "2026-12-13T10:19:48Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 2,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-LNT-4327334",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.933459,
+          52.272774
+        ]
+      },
+      "properties": {
+        "address": "Windhoek 5",
+        "last_updated": "2026-12-13T09:27:53Z",
+        "cpo_id": "LNT",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22000.0,
+            "power_type": "AC3",
+            "total": 1,
+            "tariff_ids": [
+              "20603ac"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Laadnet",
+        "owner_name": "Laadnet",
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-505-91067603",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.989523,
+          52.31134
+        ]
+      },
+      "properties": {
+        "address": "Achterdorperweg 1",
+        "last_updated": "2026-12-13T16:17:02Z",
+        "cpo_id": "505",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 1,
+            "tariff_ids": [
+              "417370825"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "50five",
+        "owner_name": "50five",
+        "suboperator_name": "50five"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-LNT-2488257",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.988835,
+          52.302338
+        ]
+      },
+      "properties": {
+        "address": "Radeweg 25",
+        "last_updated": "2026-12-12T07:14:35Z",
+        "cpo_id": "LNT",
+        "availabilities": [
+          {
+            "available": 2,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22000.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "20615ac"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Laadnet",
+        "owner_name": "Laadnet",
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-4f5428bc-860f-4a3f-86ed-9ed09d4c021e",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.981325,
+          52.303173
+        ]
+      },
+      "properties": {
+        "address": "Vaassenseweg 69",
+        "last_updated": "2026-12-11T15:32:21Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 6,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22080.0,
+            "power_type": "AC3",
+            "total": 8,
+            "tariff_ids": []
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-ECT-89407177",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.991267,
+          52.297359
+        ]
+      },
+      "properties": {
+        "address": "Schorsweg 13 A",
+        "last_updated": "2026-12-13T00:32:07Z",
+        "cpo_id": "ECT",
+        "availabilities": [
+          {
+            "available": 0,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22080.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "214085120"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Ecotap",
+        "owner_name": "Ecotap",
+        "suboperator_name": "Ecotap"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-EFL-626a764833efb68c4fa6a049",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.995206,
+          52.298981
+        ]
+      },
+      "properties": {
+        "address": "Griftsemolenweg 17",
+        "last_updated": "2026-12-13T10:58:35.238Z",
+        "cpo_id": "EFL",
+        "availabilities": [
+          {
+            "available": 5,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22080.0,
+            "power_type": "AC3",
+            "total": 6,
+            "tariff_ids": [
+              "t-623f06019323b11e8cd0c3dc-1"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "E-Flux by Road",
+        "owner_name": null,
+        "suboperator_name": "E-Flux by Road"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-EFL-65675ad62f7337001c60466f",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.988092,
+          52.299603
+        ]
+      },
+      "properties": {
+        "address": "Spinfondsweg 15",
+        "last_updated": "2026-12-13T06:20:24.642Z",
+        "cpo_id": "EFL",
+        "availabilities": [
+          {
+            "available": 2,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22080.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "t-6554cdf5792626001c591bad-1"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "E-Flux by Road",
+        "owner_name": null,
+        "suboperator_name": "E-Flux by Road"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-EFL-65675c8149bef0001c3ca547",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.988083,
+          52.299618
+        ]
+      },
+      "properties": {
+        "address": "Spinfondsweg 15",
+        "last_updated": "2026-12-12T16:21:43.9Z",
+        "cpo_id": "EFL",
+        "availabilities": [
+          {
+            "available": 2,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22080.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "t-6554ced187a158001c345278-1"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "E-Flux by Road",
+        "owner_name": null,
+        "suboperator_name": "E-Flux by Road"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-LNT-3433446",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.992898,
+          52.298092
+        ]
+      },
+      "properties": {
+        "address": "Runnenbergweg 1",
+        "last_updated": "2026-12-13T10:05:44Z",
+        "cpo_id": "LNT",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22000.0,
+            "power_type": "AC3",
+            "total": 3,
+            "tariff_ids": [
+              "20701ac"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Laadnet",
+        "owner_name": "Laadnet",
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-3e786de5-f965-4154-ba3d-a9968323b783",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.985502,
+          52.301353
+        ]
+      },
+      "properties": {
+        "address": "Aalbosweg 26",
+        "last_updated": "2026-12-11T10:41:11Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 7,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22080.0,
+            "power_type": "AC3",
+            "total": 7,
+            "tariff_ids": [
+              "2000000000-2000000001"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-Q8E-886ddd0b-a6ef-4333-a2c4-ff1e24ef4112",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.990112,
+          52.295769
+        ]
+      },
+      "properties": {
+        "address": "Riezebosweg 18",
+        "last_updated": "2026-12-13T16:13:09Z",
+        "cpo_id": "Q8E",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2_COMBO",
+            "power_max": 300000.0,
+            "power_type": "DC",
+            "total": 2,
+            "tariff_ids": [
+              "COM333"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Tango electric",
+        "owner_name": "Tango electric",
+        "suboperator_name": "Tango electric"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-ALL-NLLOC004637",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.977216,
+          52.288303
+        ]
+      },
+      "properties": {
+        "address": "Boxhofstede 28",
+        "last_updated": "2026-12-13T10:46:05Z",
+        "cpo_id": "ALL",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "01a11228-24d3-7010-957c-17b7052c42f1"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Allego",
+        "owner_name": "Allego",
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-ALL-NLLOC008239",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.979223,
+          52.287315
+        ]
+      },
+      "properties": {
+        "address": "Hommelbrinkstede 80",
+        "last_updated": "2026-12-13T16:20:02Z",
+        "cpo_id": "ALL",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "01a11228-24d3-7010-957c-17b7052c42f1"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Allego",
+        "owner_name": "Allego",
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-ffc9a55def2c7f4668cc11c6921b23ef",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.97685,
+          52.2864
+        ]
+      },
+      "properties": {
+        "address": "Hafkamperenkweg 13",
+        "last_updated": "2026-12-13T16:16:08Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 0,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "2000319612-2000011292"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-EFL-65b789e8077600001c6df305",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.953413,
+          52.26123
+        ]
+      },
+      "properties": {
+        "address": "Zwolseweg 451",
+        "last_updated": "2026-12-13T04:57:04.129Z",
+        "cpo_id": "EFL",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 13800.0,
+            "power_type": "AC3",
+            "total": 1,
+            "tariff_ids": [
+              "t-65b515e5251be7001c2309b4-1"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "E-Flux by Road",
+        "owner_name": null,
+        "suboperator_name": "E-Flux by Road"
+      }
+    }
+  ]
+}

@@ -1,0 +1,666 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "NL-ENE-97E78032-3726-49D7-A5EB-9F6C7739FFBC",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.98129,
+          52.33968
+        ]
+      },
+      "properties": {
+        "address": "Hoofdstraat 204",
+        "last_updated": "2026-12-12T20:13:49Z",
+        "cpo_id": "ENE",
+        "availabilities": [
+          {
+            "available": 0,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22000.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "WS045"
+            ]
+          },
+          {
+            "available": 0,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 7360.0,
+            "power_type": "AC1",
+            "total": 2,
+            "tariff_ids": [
+              "WS045"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Eneco",
+        "owner_name": "Eneco",
+        "suboperator_name": "Eneco"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-505-91233268",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.997366,
+          52.330498
+        ]
+      },
+      "properties": {
+        "address": "Gelriaweg 16",
+        "last_updated": "2026-12-12T02:24:22Z",
+        "cpo_id": "505",
+        "availabilities": [
+          {
+            "available": 2,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22080.0,
+            "power_type": "AC3",
+            "total": 9,
+            "tariff_ids": [
+              "417370878"
+            ]
+          },
+          {
+            "available": 0,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 3680.0,
+            "power_type": "AC1",
+            "total": 1,
+            "tariff_ids": [
+              "417371433"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "50five",
+        "owner_name": "50five",
+        "suboperator_name": "50five"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-FAS-31063",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.89069,
+          52.185799
+        ]
+      },
+      "properties": {
+        "address": "De Hucht A1",
+        "last_updated": "2026-12-13T16:35:08Z",
+        "cpo_id": "FAS",
+        "availabilities": [
+          {
+            "available": 4,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2_COMBO",
+            "power_max": 300000.0,
+            "power_type": "DC",
+            "total": 8,
+            "tariff_ids": [
+              "677"
+            ]
+          },
+          {
+            "available": 2,
+            "connector_format": "CABLE",
+            "connector_type": "CHADEMO",
+            "power_max": 50000.0,
+            "power_type": "DC",
+            "total": 3,
+            "tariff_ids": [
+              "677"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Fastned",
+        "owner_name": "Fastned",
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "US-TSL-2ce375b9-feeb-4e3e-9693-277f2247aef1",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.912641,
+          52.178322
+        ]
+      },
+      "properties": {
+        "address": "20, Van Golsteinlaan",
+        "last_updated": "2026-12-08T23:30:41.055Z",
+        "cpo_id": "TSL",
+        "availabilities": [
+          {
+            "available": 10,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2_COMBO",
+            "power_max": 150000.0,
+            "power_type": "DC",
+            "total": 12,
+            "tariff_ids": [
+              "0683ecd0-06ce-4b8d-98fc-c371083a3d90"
+            ]
+          },
+          {
+            "available": 10,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 150000.0,
+            "power_type": "DC",
+            "total": 12,
+            "tariff_ids": [
+              "0683ecd0-06ce-4b8d-98fc-c371083a3d90"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Tesla",
+        "owner_name": "Tesla, Inc.",
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-52a45816-5faa-41aa-b700-442042f38a40",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.997658,
+          52.229836
+        ]
+      },
+      "properties": {
+        "address": "Nocturnestraat 6",
+        "last_updated": "2026-12-12T13:56:18Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 7360.0,
+            "power_type": "AC3",
+            "total": 1,
+            "tariff_ids": []
+          },
+          {
+            "available": 1,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22080.0,
+            "power_type": "AC3",
+            "total": 1,
+            "tariff_ids": [
+              "7C1E5261134B1FE0A9B9ACDECBDC682E"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-ALL-NLLOC027946",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.998879,
+          52.206333
+        ]
+      },
+      "properties": {
+        "address": "De voorwaarts 750",
+        "last_updated": "2026-12-13T16:15:11Z",
+        "cpo_id": "ALL",
+        "availabilities": [
+          {
+            "available": 4,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2_COMBO",
+            "power_max": 200000.0,
+            "power_type": "DC",
+            "total": 4,
+            "tariff_ids": [
+              "01a11228-90bd-70ca-8aca-fcc521cfb26e"
+            ]
+          },
+          {
+            "available": 6,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22080.0,
+            "power_type": "AC3",
+            "total": 6,
+            "tariff_ids": [
+              "01a11228-5df5-723e-8796-528d50705154"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Allego",
+        "owner_name": "Allego",
+        "suboperator_name": "Allego"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-EFL-69afbdd5a59b7c858b2efed3",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.016485,
+          52.204788
+        ]
+      },
+      "properties": {
+        "address": "Landgoedlaan 26",
+        "last_updated": "2026-09-14T14:05:54.52Z",
+        "cpo_id": "EFL",
+        "availabilities": [
+          {
+            "available": 22,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 34,
+            "tariff_ids": [
+              "02b0b741-0dec-46b2-a566-2647da6fd473"
+            ]
+          },
+          {
+            "available": 4,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2_COMBO",
+            "power_max": 150400.0,
+            "power_type": "DC",
+            "total": 4,
+            "tariff_ids": [
+              "e8b7d79f-a015-4deb-b5da-7bef23745ef8"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Valk Energy",
+        "owner_name": null,
+        "suboperator_name": "Valk Energy"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-FAS-50935",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.09776,
+          52.209019
+        ]
+      },
+      "properties": {
+        "address": "De paal",
+        "last_updated": "2026-12-13T16:35:17Z",
+        "cpo_id": "FAS",
+        "availabilities": [
+          {
+            "available": 5,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2_COMBO",
+            "power_max": 300000.0,
+            "power_type": "DC",
+            "total": 6,
+            "tariff_ids": [
+              "677"
+            ]
+          },
+          {
+            "available": 3,
+            "connector_format": "CABLE",
+            "connector_type": "CHADEMO",
+            "power_max": 50000.0,
+            "power_type": "DC",
+            "total": 3,
+            "tariff_ids": [
+              "677"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Fastned",
+        "owner_name": "Fastned",
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-ENE-B5B4E691-E48A-4239-819D-6BD201B54987",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.98122,
+          52.182159
+        ]
+      },
+      "properties": {
+        "address": "Kayersdijk 150",
+        "last_updated": "2026-12-12T20:25:34Z",
+        "cpo_id": "ENE",
+        "availabilities": [
+          {
+            "available": 3,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2_COMBO",
+            "power_max": 200000.0,
+            "power_type": "DC",
+            "total": 4,
+            "tariff_ids": [
+              "WS060"
+            ]
+          },
+          {
+            "available": 0,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22000.0,
+            "power_type": "AC3",
+            "total": 6,
+            "tariff_ids": [
+              "WS060"
+            ]
+          },
+          {
+            "available": 1,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22000.0,
+            "power_type": "AC3",
+            "total": 1,
+            "tariff_ids": [
+              "WS077"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Eneco",
+        "owner_name": "Eneco",
+        "suboperator_name": "Eneco"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-NUO-7f0b1204-b7bf-430a-83c8-c55ef70fcce5",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.990901,
+          52.18565
+        ]
+      },
+      "properties": {
+        "address": "Wilmersdorf 36",
+        "last_updated": "2026-12-11T17:17:01Z",
+        "cpo_id": "NUO",
+        "availabilities": [
+          {
+            "available": 0,
+            "connector_format": "CABLE",
+            "connector_type": "CHADEMO",
+            "power_max": 50000.0,
+            "power_type": "DC",
+            "total": 1,
+            "tariff_ids": []
+          },
+          {
+            "available": 4,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11040.0,
+            "power_type": "AC3",
+            "total": 14,
+            "tariff_ids": []
+          },
+          {
+            "available": 0,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2_COMBO",
+            "power_max": 50000.0,
+            "power_type": "DC",
+            "total": 1,
+            "tariff_ids": []
+          },
+          {
+            "available": 1,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22080.0,
+            "power_type": "AC3",
+            "total": 1,
+            "tariff_ids": []
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Vattenfall InCharge",
+        "owner_name": null,
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-ENE-6F100AB9-16CC-4583-AA9A-D9E63630B2E8",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.97776,
+          52.17989
+        ]
+      },
+      "properties": {
+        "address": "Laan van Malkenschoten 85",
+        "last_updated": "2026-12-12T20:11:06Z",
+        "cpo_id": "ENE",
+        "availabilities": [
+          {
+            "available": 0,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 7360.0,
+            "power_type": "AC1",
+            "total": 3,
+            "tariff_ids": [
+              "WS045"
+            ]
+          },
+          {
+            "available": 0,
+            "connector_format": "SOCKET",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 22000.0,
+            "power_type": "AC3",
+            "total": 6,
+            "tariff_ids": [
+              "WF025"
+            ]
+          },
+          {
+            "available": 0,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 11000.0,
+            "power_type": "AC3",
+            "total": 2,
+            "tariff_ids": [
+              "WS045"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Eneco",
+        "owner_name": "Eneco",
+        "suboperator_name": "Eneco"
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-IOY-19",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          5.984281,
+          52.1791
+        ]
+      },
+      "properties": {
+        "address": "Lange Amerikaweg 66",
+        "last_updated": "2026-12-13T16:25:37Z",
+        "cpo_id": "IOY",
+        "availabilities": [
+          {
+            "available": 0,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2_COMBO",
+            "power_max": 350000.0,
+            "power_type": "DC",
+            "total": 6,
+            "tariff_ids": [
+              "NL*HPC*ADHOC*003"
+            ]
+          },
+          {
+            "available": 0,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2",
+            "power_max": 43000.0,
+            "power_type": "AC3",
+            "total": 1,
+            "tariff_ids": [
+              "NL*MC*ADHOC*003"
+            ]
+          },
+          {
+            "available": 0,
+            "connector_format": "CABLE",
+            "connector_type": "CHADEMO",
+            "power_max": 50000.0,
+            "power_type": "DC",
+            "total": 1,
+            "tariff_ids": [
+              "NL*MC*ADHOC*003"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "IONITY",
+        "owner_name": "IONITY",
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-FAS-31149",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.025901,
+          52.170757
+        ]
+      },
+      "properties": {
+        "address": "De Brink A50",
+        "last_updated": "2026-12-13T16:39:33Z",
+        "cpo_id": "FAS",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "CABLE",
+            "connector_type": "CHADEMO",
+            "power_max": 50000.0,
+            "power_type": "DC",
+            "total": 2,
+            "tariff_ids": [
+              "677"
+            ]
+          },
+          {
+            "available": 2,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2_COMBO",
+            "power_max": 150000.0,
+            "power_type": "DC",
+            "total": 4,
+            "tariff_ids": [
+              "677"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Fastned",
+        "owner_name": "Fastned",
+        "suboperator_name": null
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "NL-FAS-31242",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          6.026113,
+          52.16621
+        ]
+      },
+      "properties": {
+        "address": "De Somp A50",
+        "last_updated": "2026-12-13T16:22:32Z",
+        "cpo_id": "FAS",
+        "availabilities": [
+          {
+            "available": 1,
+            "connector_format": "CABLE",
+            "connector_type": "IEC_62196_T2_COMBO",
+            "power_max": 150000.0,
+            "power_type": "DC",
+            "total": 4,
+            "tariff_ids": [
+              "677"
+            ]
+          },
+          {
+            "available": 0,
+            "connector_format": "CABLE",
+            "connector_type": "CHADEMO",
+            "power_max": 50000.0,
+            "power_type": "DC",
+            "total": 2,
+            "tariff_ids": [
+              "677"
+            ]
+          }
+        ],
+        "country": "NLD",
+        "operator_name": "Fastned",
+        "owner_name": "Fastned",
+        "suboperator_name": null
+      }
+    }
+  ]
+}
