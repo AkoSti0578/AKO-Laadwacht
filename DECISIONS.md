@@ -42,3 +42,8 @@ Keuzes die ik zelf heb gemaakt waar de opdracht ruimte liet of niet aansloot op 
 
 22. Naast DOT-NL is er een **"eigen proxy"**-bron die hetzelfde GeoJSON-formaat verwacht, met een optionele `X-Api-Key`-header. Zo hoeft een TomTom- of Google-key nooit in de APK. TomTom en Google zelf heb ik (nog) niet geïmplementeerd: geen key beschikbaar, en de opdracht vroeg om uitwisselbaarheid, niet om de implementatie. Het stappenplan staat in de README.
 23. De key staat in DataStore, niet versleuteld. Voor een sideload-app op een eigen toestel acht ik dat voldoende. Een proxy-URL met eigen auth is de veiligere route.
+
+## Na feedback "ik mis laadpunten"
+
+24. **Max. 1000 features → gebied opsplitsen.** DOT-NL kapt stilzwijgend af op 1000. In een straal van 5 km rond Amsterdam-centrum zijn er echter 4316 locaties, en rond Utrecht 2360. Geeft een call precies 1000 terug, dan splitst `DotNlDataSource` het gebied in vier kwadranten en haalt die apart op, recursief tot max. 3 niveaus en met 120 ms tussen de calls. Dubbele locaties worden samengevoegd op ID.
+25. **Markers op dezelfde plek** (afgerond op 4 decimalen, ~10 m) worden één marker met het opgetelde aantal vrije plekken en een extra ring. Een tik toont alle locaties op die plek. Voorheen lagen ze precies over elkaar heen.

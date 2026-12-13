@@ -134,7 +134,7 @@ class NearbyViewModel @Inject constructor(
                     it.copy(
                         locations = list, center = center, area = box, loading = false,
                         fetchedAt = Instant.now(),
-                        error = if (list.size >= 1000) "Max. 1000 locaties: zoom in voor alles" else null,
+                        error = null,
                     )
                 }
             }

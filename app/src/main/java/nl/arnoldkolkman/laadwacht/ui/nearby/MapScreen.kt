@@ -12,6 +12,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
@@ -71,7 +75,7 @@ fun MapScreen(
 ) {
     val context = LocalContext.current
     val lifecycle = LocalLifecycleOwner.current.lifecycle
-    var selected by remember { mutableStateOf<LocationItem?>(null) }
+    var selected by remember { mutableStateOf<List<LocationItem>?>(null) }
     val areaCallback by rememberUpdatedState(onAreaChanged)
 
     val folder = remember { FolderOverlay() }
@@ -128,21 +132,28 @@ fun MapScreen(
     }
     DisposableEffect(Unit) { onDispose { mapView.onDetach() } }
 
-    // Markers bijwerken als de lijst verandert
+    // Markers bijwerken als de lijst verandert. Locaties op (vrijwel) dezelfde plek, binnen ~10 m,
+    // worden één marker; anders liggen ze precies over elkaar en lijken ze te ontbreken.
     LaunchedEffect(state.items) {
         folder.items.clear()
-        state.items.forEach { item ->
+        val groups = MapGrouping.group(state.items)
+        groups.forEach { group ->
+            val first = group.first()
+            val status = MapGrouping.status(group)
             folder.add(
                 Marker(mapView).apply {
-                    position = GeoPoint(item.location.latitude, item.location.longitude)
+                    position = GeoPoint(first.location.latitude, first.location.longitude)
                     setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_CENTER)
-                    icon = MarkerIcons.get(context, item.summary.status, item.summary.available)
-                    title = item.location.address
-                    setOnMarkerClickListener { _, _ -> selected = item; true }
+                    icon = MarkerIcons.get(context, status, group.sumOf { it.summary.available }, stacked = group.size > 1)
+                    title = first.location.address
+                    setOnMarkerClickListener { _, _ -> selected = group; true }
                 },
             )
         }
-        selected = selected?.let { s -> state.items.firstOrNull { it.location.id == s.location.id } }
+        selected = selected?.let { sel ->
+            val ids = sel.map { it.location.id }.toSet()
+            groups.firstOrNull { g -> g.any { it.location.id in ids } }
+        }
         mapView.invalidate()
     }
 
@@ -169,19 +180,25 @@ fun MapScreen(
             modifier = Modifier.align(Alignment.BottomStart).padding(4.dp),
         )
 
-        selected?.let { item ->
+        selected?.let { group ->
             Card(Modifier.align(Alignment.BottomCenter).fillMaxWidth().padding(12.dp)) {
-                Column(Modifier.padding(12.dp)) {
-                    Text(item.location.address, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                    Text(item.location.operatorName ?: "Onbekende exploitant", style = MaterialTheme.typography.bodyMedium)
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        AvailabilityChip(item.summary)
-                        Spacer(Modifier.width(8.dp))
-                        Text(
-                            "${Format.power(item.summary.maxPowerKw)} · ${Format.distance(item.distanceMeters)}",
-                            Modifier.weight(1f),
-                        )
-                        Button(onClick = { onOpen(item) }) { Text("Details") }
+                Column(Modifier.padding(12.dp).heightIn(max = 320.dp).verticalScroll(rememberScrollState())) {
+                    if (group.size > 1) {
+                        Text("${group.size} locaties op deze plek", style = MaterialTheme.typography.labelLarge)
+                    }
+                    group.forEachIndexed { i, item ->
+                        if (i > 0) HorizontalDivider(Modifier.padding(vertical = 6.dp))
+                        Text(item.location.address, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
+                        Text(item.location.operatorName ?: "Onbekende exploitant", style = MaterialTheme.typography.bodyMedium)
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            AvailabilityChip(item.summary)
+                            Spacer(Modifier.width(8.dp))
+                            Text(
+                                "${Format.power(item.summary.maxPowerKw)} · ${Format.distance(item.distanceMeters)}",
+                                Modifier.weight(1f),
+                            )
+                            Button(onClick = { onOpen(item) }) { Text("Details") }
+                        }
                     }
                 }
             }
@@ -189,23 +206,43 @@ fun MapScreen(
     }
 }
 
+/** Groepeert locaties die op dezelfde plek liggen (afgerond op 4 decimalen, ~10 m). */
+object MapGrouping {
+    fun group(items: List<LocationItem>): List<List<LocationItem>> =
+        items.groupBy { Math.round(it.location.latitude * 1e4) to Math.round(it.location.longitude * 1e4) }.values.toList()
+
+    fun status(group: List<LocationItem>): AvailabilityStatus = when {
+        group.any { it.summary.status == AvailabilityStatus.AVAILABLE } -> AvailabilityStatus.AVAILABLE
+        group.any { it.summary.status == AvailabilityStatus.OCCUPIED } -> AvailabilityStatus.OCCUPIED
+        else -> AvailabilityStatus.UNKNOWN
+    }
+}
+
 /** Ronde markers in de statuskleur met het aantal vrije plekken erin. */
 private object MarkerIcons {
-    private val cache = HashMap<Pair<AvailabilityStatus, Int>, BitmapDrawable>()
+    private val cache = HashMap<Triple<AvailabilityStatus, Int, Boolean>, BitmapDrawable>()
 
-    fun get(context: Context, status: AvailabilityStatus, available: Int): BitmapDrawable {
+    /** [stacked]: meerdere locaties op één plek, met een extra ring als hint. */
+    fun get(context: Context, status: AvailabilityStatus, available: Int, stacked: Boolean = false): BitmapDrawable {
         val label = available.coerceAtMost(99)
-        return cache.getOrPut(status to label) {
+        return cache.getOrPut(Triple(status, label, stacked)) {
             val density = context.resources.displayMetrics.density
-            val size = (30 * density).toInt()
+            val size = ((if (stacked) 36 else 30) * density).toInt()
             val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(bmp)
             val r = size / 2f
             val paint = Paint(Paint.ANTI_ALIAS_FLAG)
-            paint.color = android.graphics.Color.WHITE
-            canvas.drawCircle(r, r, r, paint)
+            if (stacked) {
+                paint.color = StatusColors.of(status).toArgb()
+                canvas.drawCircle(r, r, r, paint)
+                paint.color = android.graphics.Color.WHITE
+                canvas.drawCircle(r, r, r - 2.5f * density, paint)
+            } else {
+                paint.color = android.graphics.Color.WHITE
+                canvas.drawCircle(r, r, r, paint)
+            }
             paint.color = StatusColors.of(status).toArgb()
-            canvas.drawCircle(r, r, r - 2.5f * density, paint)
+            canvas.drawCircle(r, r, r - (if (stacked) 5f else 2.5f) * density, paint)
             paint.color = android.graphics.Color.WHITE
             paint.textSize = 13 * density
             paint.typeface = Typeface.DEFAULT_BOLD
