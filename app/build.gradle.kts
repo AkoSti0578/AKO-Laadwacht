@@ -15,8 +15,9 @@ val localProps = Properties().apply {
 }
 fun secret(name: String): String? = System.getenv(name) ?: localProps.getProperty(name)
 
-val appVersionCode = 1
+// Versie: semver in versionName; versionCode = major*10000 + minor*100 + patch.
 val appVersionName = "1.0.0"
+val appVersionCode = appVersionName.split(".").map(String::toInt).let { (ma, mi, pa) -> ma * 10000 + mi * 100 + pa }
 
 android {
     namespace = "nl.arnoldkolkman.laadwacht"
@@ -121,4 +122,19 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
+}
+
+// ./gradlew sideloadApk → app/build/dist/AKO-Laadwacht-<versie>.apk (signed als de keystore is ingesteld)
+tasks.register<Copy>("sideloadApk") {
+    group = "distribution"
+    description = "Bouwt de release-APK en kopieert hem met versienaam naar build/dist."
+    dependsOn("assembleRelease")
+    from(layout.buildDirectory.dir("outputs/apk/release")) {
+        include("*.apk")
+        rename { name ->
+            val suffix = if (name.contains("unsigned")) "-unsigned" else ""
+            "AKO-Laadwacht-$appVersionName$suffix.apk"
+        }
+    }
+    into(layout.buildDirectory.dir("dist"))
 }
