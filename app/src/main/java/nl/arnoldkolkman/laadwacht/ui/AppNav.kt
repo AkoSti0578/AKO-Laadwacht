@@ -1,24 +1,30 @@
 package nl.arnoldkolkman.laadwacht.ui
 
 import android.net.Uri
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.hilt.navigation.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
-import androidx.navigation.navArgument
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import nl.arnoldkolkman.laadwacht.ui.detail.DetailScreen
 import nl.arnoldkolkman.laadwacht.ui.favorites.FavoritesScreen
+import nl.arnoldkolkman.laadwacht.ui.onboarding.OnboardingScreen
 import nl.arnoldkolkman.laadwacht.ui.settings.SettingsScreen
+import nl.arnoldkolkman.laadwacht.ui.status.StatusScreen
 
 /** Verzoek om een detailscherm te openen (bijv. vanuit een notificatie). */
 data class OpenLocationRequest(val id: String, val lat: Double, val lon: Double, val nonce: Long = System.nanoTime())
 
 object Routes {
+    const val ONBOARDING = "onboarding"
     const val HOME = "home"
     const val SETTINGS = "settings"
     const val STATUS = "status"
@@ -31,11 +37,25 @@ object Routes {
 fun AppNav(
     openRequest: OpenLocationRequest?,
     nav: NavHostController = rememberNavController(),
+    appVm: AppViewModel = hiltViewModel(),
 ) {
+    val onboardingDone by appVm.onboardingDone.collectAsStateWithLifecycle()
+    val done = onboardingDone ?: return // DataStore nog niet geladen
+
     LaunchedEffect(openRequest) {
         openRequest?.let { nav.navigate(Routes.detail(it.id, it.lat, it.lon)) }
     }
-    NavHost(nav, startDestination = Routes.HOME) {
+    NavHost(nav, startDestination = if (done) Routes.HOME else Routes.ONBOARDING) {
+        composable(Routes.ONBOARDING) {
+            OnboardingScreen(
+                isOnboarding = true,
+                onDone = {
+                    appVm.finishOnboarding()
+                    nav.navigate(Routes.HOME) { popUpTo(Routes.ONBOARDING) { inclusive = true } }
+                },
+                onBack = {},
+            )
+        }
         composable(Routes.HOME) {
             HomeScreen(
                 onOpenLocation = { nav.navigate(Routes.detail(it.id, it.latitude, it.longitude)) },
@@ -62,7 +82,16 @@ fun AppNav(
                 onOpenPermissions = { nav.navigate(Routes.PERMISSIONS) },
             )
         }
-        composable(Routes.STATUS) { Text("Statuspagina volgt in fase 4") }
-        composable(Routes.PERMISSIONS) { Text("Onboarding volgt in fase 4") }
+        composable(Routes.STATUS) {
+            StatusScreen(onBack = { nav.popBackStack() }, onOpenPermissions = { nav.navigate(Routes.PERMISSIONS) })
+        }
+        composable(Routes.PERMISSIONS) {
+            DisposableEffect(Unit) { onDispose { appVm.resyncGeofences() } }
+            OnboardingScreen(
+                isOnboarding = false,
+                onDone = {},
+                onBack = { nav.popBackStack() },
+            )
+        }
     }
 }
