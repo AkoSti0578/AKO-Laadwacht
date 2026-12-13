@@ -38,6 +38,9 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import nl.arnoldkolkman.laadwacht.BuildConfig
+import nl.arnoldkolkman.laadwacht.data.source.google.AppSignature
+import androidx.compose.ui.platform.LocalClipboardManager
+import androidx.compose.ui.text.AnnotatedString
 import nl.arnoldkolkman.laadwacht.data.diagnostics.DiagEntry
 import nl.arnoldkolkman.laadwacht.domain.Format
 import nl.arnoldkolkman.laadwacht.ui.onboarding.PermissionState
@@ -97,6 +100,20 @@ fun StatusScreen(onBack: () -> Unit, onOpenPermissions: () -> Unit, vm: StatusVi
                 Entry("Laatste API-call", d.lastApiCall)
                 if (d.lastSecondaryApiCall != null) Entry("Laatste Google-call", d.lastSecondaryApiCall)
                 OutlinedButton(onClick = vm::testApi) { Text("Test API-call") }
+            }
+
+            Block("App-handtekening (voor Google API-key)") {
+                val sha1 = remember { AppSignature.sha1(context) ?: "onbekend" }
+                val clipboard = LocalClipboardManager.current
+                Text("Package: ${context.packageName}", style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
+                Text("SHA-1: ${sha1.chunked(2).joinToString(":")}", style = MaterialTheme.typography.bodySmall, fontFamily = FontFamily.Monospace)
+                OutlinedButton(onClick = { clipboard.setText(AnnotatedString(sha1.chunked(2).joinToString(":"))) }) {
+                    Text("Kopieer SHA-1")
+                }
+                Text(
+                    "Vul deze in bij Google Cloud › Credentials › je key › Android apps.",
+                    style = MaterialTheme.typography.bodySmall,
+                )
             }
 
             Text(

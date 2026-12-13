@@ -34,6 +34,14 @@ android {
     }
 
     signingConfigs {
+        // Vaste, niet-geheime debug-sleutel in de repo: zelfde SHA-1 lokaal en in CI,
+        // zodat debug-updates installeren en een Google-key op de debug-app beperkt kan worden.
+        getByName("debug") {
+            storeFile = rootProject.file("app/debug.keystore")
+            storePassword = "android"
+            keyAlias = "androiddebugkey"
+            keyPassword = "android"
+        }
         create("release") {
             val storePath = secret("LAADWACHT_KEYSTORE")
             if (storePath != null) {

@@ -10,3 +10,6 @@ build/
 .kotlin/
 *.jks
 *.keystore
+
+# Vaste debug-sleutel (niet geheim), zodat CI-debug-builds dezelfde SHA-1 hebben
+!app/debug.keystore

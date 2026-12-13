@@ -216,7 +216,9 @@ Open de app daarna niet. Controleer na het opstarten met `adb shell dumpsys acti
      keytool -list -v -keystore ~/keys/laadwacht.jks -alias laadwacht
      ```
 
-     Voor de debug-build voeg je ook `nl.arnoldkolkman.laadwacht.debug` toe, met de SHA-1 van `~/.android/debug.keystore`. Let op: CI-debug-builds hebben een andere debug-sleutel.
+     Voor de debug-build voeg je ook `nl.arnoldkolkman.laadwacht.debug` toe, met SHA-1 `C9:89:6D:5F:E3:A7:08:5A:49:5A:6E:62:62:A7:65:94:7C:A2:F3:47`. Dat is de vaste debug-sleutel `app/debug.keystore`, die lokaal en in CI hetzelfde is.
+
+     Het makkelijkst: de app toont package en SHA-1 zelf, met een kopieerknop, op **Instellingen › Statuspagina › App-handtekening**.
 3. Zet bij *Places API (New) › Quotas* een daglimiet, bijv. 200 requests per dag, zodat de kosten nooit uit de hand lopen.
 4. Kies in de app Instellingen › Databron › *DOT-NL + Google Places* en plak de key.
 
